@@ -1,0 +1,35 @@
+Food-101 TinyNet-C
+Copyright 2026 Baptiste Avert
+
+This distribution includes modified TinyNet-C models. The students were
+adapted to Food-101 through distillation, structured pruning, weight
+quantization and the addition of separate learned abstention gates.
+The original ONNX exports are released under Apache-2.0.
+
+TinyNet architecture and ImageNet initialization
+Kai Han et al., "Model Rubik's Cube: Twisting Resolution, Depth and Width
+for TinyNets", NeurIPS 2020. https://arxiv.org/abs/2010.14819
+Original pretrained weights from the paper authors, distributed through
+Ross Wightman and contributors' timm project under Apache-2.0.
+https://huggingface.co/timm/tinynet_c.in1k
+https://github.com/huggingface/pytorch-image-models
+
+Teacher used for distillation
+Pedro Sampaio, Food-101 fine-tune of Microsoft Swin-B.
+https://huggingface.co/PedroSampaio/swin-base-patch4-window7-224-in22k-food101-24-12
+
+Food-101
+Lukas Bossard, Matthieu Guillaumin and Luc Van Gool,
+"Food-101 – Mining Discriminative Components with Random Forests", ECCV 2014.
+https://data.vision.ee.ethz.ch/cvl/datasets_extra/food-101/
+
+The original teacher and training datasets are not included.
+
+Food-101 Engines
+Copyright 2026 Baptiste Avert
+The benchmark, compilers and inference engines are licensed under Apache-2.0.
+The ultra.onnx model and example pizza are from ep0urtou/food101-tinynet,
+commit 2eb5d386eab10aa6e77eda642ca72a4f7a8698ce. The WASM modules embed
+repacked weights from this model. See above for model attribution.
+The static demo includes Lucide icons (web/LUCIDE.txt), DM Sans and DM Mono
+(web/fonts/*/OFL.txt). Their respective licenses apply.

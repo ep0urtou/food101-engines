@@ -1,0 +1,254 @@
+.outcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.outcome:has(#verdict:not(:empty)) {
+  margin-bottom: 14px;
+}
+#jump {
+  display: none;
+  color: var(--ice);
+  font-size: 15px;
+  flex-shrink: 0;
+  gap: 4px;
+  min-height: 32px;
+}
+.done #jump {
+  display: inline-flex;
+}
+#jump svg {
+  width: 16px;
+}
+#jump:hover {
+  color: var(--gold);
+}
+#chrono {
+  scroll-margin: 30px;
+}
+@media (max-width: 930px) {
+  .outcome {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .done #verdict:not(:empty) {
+    font-size: 16px;
+  }
+  #jump {
+    font-size: 14px;
+  }
+}
+#results {
+  border-top: 1px solid var(--edge);
+  padding-top: 32px;
+}
+#results #basis {
+  margin-top: 4px;
+}
+#podium {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  max-width: 825px;
+  margin: 32px auto 42px;
+  list-style: none;
+  padding: 0;
+  gap: 4px;
+}
+.place {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  --metal: var(--gold);
+  --height: 104px;
+  --rim: #c88a35;
+}
+.place-2 {
+  --metal: #bfddf2;
+  --rim: #7197b2;
+  --height: 72px;
+}
+#podium:not(:has(.place-1 + .place-1)) .place-2:nth-child(2) {
+  order: -1;
+}
+.place-3 {
+  --metal: #edac82;
+  --rim: #aa6649;
+  --height: 48px;
+}
+.entrant {
+  font-size: clamp(18px, 2.1vw, 23px);
+  line-height: 1.07;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.median {
+  font: 500 17px/1.2 var(--mono);
+  letter-spacing: -0.04em;
+  color: var(--metal);
+  margin: 7px 0 16px;
+}
+.place-1 .median {
+  font-size: 22px;
+}
+.mascot {
+  position: relative;
+  width: 52px;
+}
+.place-1 .mascot {
+  width: 68px;
+}
+.place-3 .mascot {
+  filter: saturate(0.7) hue-rotate(-16deg);
+}
+.mascot i {
+  position: absolute;
+  width: 15px;
+  top: 14%;
+  right: 119%;
+}
+.mascot i:nth-of-type(2) {
+  width: 8px;
+  top: 45%;
+  right: 143%;
+}
+.mascot i:last-child {
+  width: 12px;
+  top: 26%;
+  left: 119%;
+}
+.plinth {
+  font: 500 32px/1 var(--mono);
+  background: var(--metal);
+  color: #171410;
+  border-bottom: 6px solid var(--rim);
+  height: var(--height);
+  width: 100%;
+  display: grid;
+  place-items: center;
+  clip-path: polygon(
+    0 8px,
+    4px 8px,
+    4px 4px,
+    8px 4px,
+    8px 0,
+    calc(100% - 8px) 0,
+    calc(100% - 8px) 4px,
+    calc(100% - 4px) 4px,
+    calc(100% - 4px) 8px,
+    100% 8px,
+    100% 100%,
+    0 100%
+  );
+}
+.timing-title h3 {
+  margin: 0;
+  font: 600 24px/1.2 var(--kit-sans);
+  letter-spacing: -0.045em;
+}
+#sources {
+  color: var(--ice);
+  font-size: 15px;
+  gap: 5px;
+  min-height: 36px;
+}
+#sources svg {
+  width: 17px;
+}
+#results table {
+  margin-top: 6px;
+}
+#results td a {
+  display: inline;
+  color: var(--ice);
+}
+#results .last-word {
+  white-space: nowrap;
+}
+#results td a svg {
+  display: inline-block;
+  width: 15px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+}
+#results :is(a, button):hover,
+#results td a:hover svg {
+  color: var(--gold);
+}
+@media (max-width: 760px) {
+  #results {
+    padding-top: 24px;
+  }
+  #results #basis {
+    font-size: 13px;
+    text-wrap: balance;
+  }
+  #podium {
+    margin: 24px auto 28px;
+    gap: 3px;
+  }
+  .place {
+    --height: 74px;
+  }
+  .place-2 {
+    --height: 53px;
+  }
+  .place-3 {
+    --height: 36px;
+  }
+  .mascot {
+    width: 36px;
+  }
+  .place-1 .mascot {
+    width: 46px;
+  }
+  .mascot i {
+    width: 9px;
+    right: 114%;
+  }
+  .mascot i:nth-of-type(2) {
+    width: 5px;
+    right: 130%;
+  }
+  .mascot i:last-child {
+    width: 8px;
+    left: 114%;
+  }
+  #podium:has(.place-1 + .place-1) .mascot i {
+    display: none;
+  }
+  .entrant {
+    font-size: clamp(14px, 4vw, 18px);
+    line-height: 1.12;
+  }
+  .median,
+  .place-1 .median {
+    font-size: clamp(12px, 3.55vw, 16px);
+    margin: 5px 0 12px;
+  }
+  .plinth {
+    font-size: 22px;
+    border-width: 4px;
+  }
+  .timing-title h3 {
+    font-size: 21px;
+  }
+  #sources {
+    font-size: 13px;
+  }
+  #results td a svg {
+    width: 12px;
+  }
+  #podium[data-count="4"] .entrant {
+    font-size: 13px;
+  }
+  #podium[data-count="4"] .median {
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,40 @@
+/* Static DM Sans instances (fonttools varLib.instancer) keep PDF text as real TrueType for ATS parsers. */
+/* Shared tokens for the CV and LinkedIn cover, taken from the portfolio's Bento palette (src/styles/bento-tokens.css). */
+@font-face {
+  font-family: "DM Sans";
+  src: url("./fonts/dm-sans/DMSans-400.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("./fonts/dm-sans/DMSans-500.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("./fonts/dm-sans/DMSans-600.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("./fonts/dm-mono/dm-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("./fonts/dm-mono/dm-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+}
+:root {
+  --kit-night: #050505;
+  --kit-surface: #101010;
+  --kit-border: #535353;
+  --kit-light: #f4f4f2;
+  --kit-soft: #c7c7c7;
+  --kit-dim: #8f8f8f;
+  --kit-sans: "DM Sans", Arial, sans-serif;
+  --kit-mono: "DM Mono", ui-monospace, monospace;
+}

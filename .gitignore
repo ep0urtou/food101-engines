@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+build/
+dist/
+.DS_Store
+node_modules/
+qa/

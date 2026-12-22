@@ -1,0 +1,10 @@
+{
+  "name": "food101-engines",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/measure.test.mjs",
+    "test:browser": "node tests/qa.cjs",
+    "test:gpu": "node tests/qa.cjs gpu"
+  },
+  "devDependencies": { "playwright": "1.58.2" }
+}
