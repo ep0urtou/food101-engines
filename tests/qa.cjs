@@ -135,6 +135,12 @@ async function test() {
       );
       const repo = "https://github.com/ep0urtou/food101-engines";
       assert.equal(await page.getAttribute("#sources", "href"), repo);
+      assert.equal(
+        await page
+          .locator('#results a[target="_blank"][rel~="noopener"]')
+          .count(),
+        count + 1,
+      );
       const folders = {
         "C compilé en WASM": "c",
         "WASM adaptatif": "adaptive",
