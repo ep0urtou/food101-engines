@@ -12,6 +12,7 @@ import onnx
 
 from engines.c.compile_model import RELEASE, Plan, align
 from engines.direct import wasm_kernels as kernels
+from engines.direct.layer_profile import LayerProfile
 from engines.direct.wasm_binary import I32, Module
 
 
@@ -121,7 +122,14 @@ def allocate(plan):
 
 
 def generate(
-    plan, unroll=1, *, adaptive=False, experiment=None, fast_math=False, _guest=False
+    plan,
+    unroll=1,
+    *,
+    adaptive=False,
+    experiment=None,
+    fast_math=False,
+    layers=None,
+    _guest=False,
 ):
     if fast_math and not adaptive:
         raise ValueError("Optional relaxed SIMD requires --adaptive")
@@ -131,6 +139,8 @@ def generate(
         raise ValueError("Adaptive mode sets its own tiles")
     if unroll not in (1, 2, 4, 8):
         raise ValueError("Unsupported input tile")
+    if layers is not None and (unroll != 1 or adaptive or experiment or _guest):
+        raise ValueError("Profiling requires the default direct SIMD configuration")
     m = Module()
     buf, pages = allocate(plan)
     for name in ("input", "scores", "pooled", "filter"):
@@ -172,8 +182,9 @@ def generate(
             m.call("unpack" + str(kind)),
         )
 
+    profile = LayerProfile(plan, buf, layers) if layers is not None else None
     for i, tile in enumerate(tiles):
-        emit_graph(m, plan, buf, tile, "run" if not i else f"run{tile}")
+        emit_graph(m, plan, buf, tile, "run" if not i else f"run{tile}", profile)
     # The optional module imports the exact instance's memory. Its instructions
     # are opaque to browsers without Relaxed SIMD. No second weights or heap.
     companion = generate(plan, experiment="fast", _guest=True)[0] if fast_math else b""
@@ -182,14 +193,18 @@ def generate(
     ), pages
 
 
-def emit_graph(m, plan, buf, unroll, entry):
+def emit_graph(m, plan, buf, unroll, entry, profile=None):
     def params(layer):
         return buf["weights"] + layer.offset * 4, layer.bias
 
     run = m.function(entry, export=True)
+    calls = []
 
     def call(name, *args):
-        run(*args, m.call(name))
+        if profile is None:
+            run(*args, m.call(name))
+        else:
+            calls.append((name, args))
 
     for op in plan.ops:
         args = op.args
@@ -254,16 +269,33 @@ def emit_graph(m, plan, buf, unroll, entry):
         else:
             raise ValueError("Unsupported operation: " + op.name)
 
+        if profile is not None:
+            profile.emit(m, run, op, calls)
+            calls.clear()
+
 
 def compile_direct(
-    source, out, unroll=1, *, adaptive=False, experiment=None, fast_math=False
+    source,
+    out,
+    unroll=1,
+    *,
+    adaptive=False,
+    experiment=None,
+    fast_math=False,
+    profile=False,
 ):
     if out.resolve().is_relative_to(RELEASE.resolve()):
         raise ValueError("Choose a local build directory outside the release")
     plan = Plan(source)
     validate(plan)
+    layers = [] if profile else None
     data, pages = generate(
-        plan, unroll, adaptive=adaptive, experiment=experiment, fast_math=fast_math
+        plan,
+        unroll,
+        adaptive=adaptive,
+        experiment=experiment,
+        fast_math=fast_math,
+        layers=layers,
     )
     info = {
         "backend": "direct-simd",
@@ -281,8 +313,15 @@ def compile_direct(
     if experiment:
         info["experiment"] = experiment
     out.mkdir(exist_ok=True, parents=True)
-    (out / "tiny.wasm").write_bytes(data)
-    (out / "build.json").write_text(json.dumps(info, indent=2) + "\n")
+    if profile:
+        info["layers"] = len(layers)
+        (out / "profile.wasm").write_bytes(data)
+        (out / "layers.json").write_text(
+            json.dumps(layers, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+    else:
+        (out / "tiny.wasm").write_bytes(data)
+        (out / "build.json").write_text(json.dumps(info, indent=2) + "\n")
     return info
 
 
@@ -300,6 +339,9 @@ if __name__ == "__main__":
     parser.add_argument(
         "--fast-math", action="store_true", help="Embed optional relaxed SIMD guest"
     )
+    parser.add_argument(
+        "--profile", action="store_true", help="Export individual inference layers"
+    )
     args = parser.parse_args()
     print(
         compile_direct(
@@ -309,5 +351,6 @@ if __name__ == "__main__":
             adaptive=args.adaptive,
             experiment=args.experiment,
             fast_math=args.fast_math,
+            profile=args.profile,
         )
     )

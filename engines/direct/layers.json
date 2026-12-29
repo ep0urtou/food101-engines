@@ -1,0 +1,1854 @@
+[
+  {
+    "name": "Préparation de l’entrée",
+    "op": "patches",
+    "stage": "Entrée",
+    "block": "",
+    "shape": "112 × 112 × 27",
+    "map": {
+      "offset": 6809408,
+      "side": 112,
+      "channels": 27,
+      "stride": 27
+    }
+  },
+  {
+    "name": "Convolution initiale 3 × 3",
+    "op": "pointwise",
+    "stage": "Entrée",
+    "block": "",
+    "shape": "112 × 112 × 25",
+    "map": {
+      "offset": 3597376,
+      "side": 112,
+      "channels": 25,
+      "stride": 32
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Entrée",
+    "block": "",
+    "shape": "112 × 112 × 25",
+    "map": {
+      "offset": 3597376,
+      "side": 112,
+      "channels": 25,
+      "stride": 32
+    }
+  },
+  {
+    "name": "Conv. par canal 3 × 3",
+    "op": "depthwise",
+    "stage": "Étape 1",
+    "block": "Bloc 1",
+    "shape": "112 × 112 × 25",
+    "map": {
+      "offset": 9218432,
+      "side": 112,
+      "channels": 25,
+      "stride": 32
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 1",
+    "block": "Bloc 1",
+    "shape": "112 × 112 × 25",
+    "map": {
+      "offset": 9218432,
+      "side": 112,
+      "channels": 25,
+      "stride": 32
+    }
+  },
+  {
+    "name": "Attention · moyenne",
+    "op": "pool",
+    "stage": "Étape 1",
+    "block": "Bloc 1",
+    "shape": "25 valeurs"
+  },
+  {
+    "name": "Attention · réduction",
+    "op": "dense",
+    "stage": "Étape 1",
+    "block": "Bloc 1",
+    "shape": "6 valeurs"
+  },
+  {
+    "name": "Attention · SiLU",
+    "op": "silu",
+    "stage": "Étape 1",
+    "block": "Bloc 1",
+    "shape": "6 valeurs"
+  },
+  {
+    "name": "Attention · expansion",
+    "op": "dense",
+    "stage": "Étape 1",
+    "block": "Bloc 1",
+    "shape": "25 valeurs"
+  },
+  {
+    "name": "Attention · sigmoïde",
+    "op": "sigmoid",
+    "stage": "Étape 1",
+    "block": "Bloc 1",
+    "shape": "25 valeurs"
+  },
+  {
+    "name": "Attention · pondération",
+    "op": "scale",
+    "stage": "Étape 1",
+    "block": "Bloc 1",
+    "shape": "112 × 112 × 25",
+    "map": {
+      "offset": 9218432,
+      "side": 112,
+      "channels": 25,
+      "stride": 32
+    }
+  },
+  {
+    "name": "Projection 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 1",
+    "block": "Bloc 1",
+    "shape": "112 × 112 × 8",
+    "map": {
+      "offset": 5203392,
+      "side": 112,
+      "channels": 8,
+      "stride": 8
+    }
+  },
+  {
+    "name": "Expansion 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 2",
+    "block": "Bloc 1",
+    "shape": "112 × 112 × 45",
+    "map": {
+      "offset": 6809408,
+      "side": 112,
+      "channels": 45,
+      "stride": 48
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 2",
+    "block": "Bloc 1",
+    "shape": "112 × 112 × 45",
+    "map": {
+      "offset": 6809408,
+      "side": 112,
+      "channels": 45,
+      "stride": 48
+    }
+  },
+  {
+    "name": "Conv. par canal 3 × 3",
+    "op": "depthwise",
+    "stage": "Étape 2",
+    "block": "Bloc 1",
+    "shape": "56 × 56 × 45",
+    "map": {
+      "offset": 9218432,
+      "side": 56,
+      "channels": 45,
+      "stride": 48
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 2",
+    "block": "Bloc 1",
+    "shape": "56 × 56 × 45",
+    "map": {
+      "offset": 9218432,
+      "side": 56,
+      "channels": 45,
+      "stride": 48
+    }
+  },
+  {
+    "name": "Attention · moyenne",
+    "op": "pool",
+    "stage": "Étape 2",
+    "block": "Bloc 1",
+    "shape": "45 valeurs"
+  },
+  {
+    "name": "Attention · réduction",
+    "op": "dense",
+    "stage": "Étape 2",
+    "block": "Bloc 1",
+    "shape": "1 valeur"
+  },
+  {
+    "name": "Attention · SiLU",
+    "op": "silu",
+    "stage": "Étape 2",
+    "block": "Bloc 1",
+    "shape": "1 valeur"
+  },
+  {
+    "name": "Attention · expansion",
+    "op": "dense",
+    "stage": "Étape 2",
+    "block": "Bloc 1",
+    "shape": "45 valeurs"
+  },
+  {
+    "name": "Attention · sigmoïde",
+    "op": "sigmoid",
+    "stage": "Étape 2",
+    "block": "Bloc 1",
+    "shape": "45 valeurs"
+  },
+  {
+    "name": "Attention · pondération",
+    "op": "scale",
+    "stage": "Étape 2",
+    "block": "Bloc 1",
+    "shape": "56 × 56 × 45",
+    "map": {
+      "offset": 9218432,
+      "side": 56,
+      "channels": 45,
+      "stride": 48
+    }
+  },
+  {
+    "name": "Projection 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 2",
+    "block": "Bloc 1",
+    "shape": "56 × 56 × 16",
+    "map": {
+      "offset": 3597376,
+      "side": 56,
+      "channels": 16,
+      "stride": 16
+    }
+  },
+  {
+    "name": "Expansion 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 2",
+    "block": "Bloc 2",
+    "shape": "56 × 56 × 82",
+    "map": {
+      "offset": 6809408,
+      "side": 56,
+      "channels": 82,
+      "stride": 88
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 2",
+    "block": "Bloc 2",
+    "shape": "56 × 56 × 82",
+    "map": {
+      "offset": 6809408,
+      "side": 56,
+      "channels": 82,
+      "stride": 88
+    }
+  },
+  {
+    "name": "Conv. par canal 3 × 3",
+    "op": "depthwise",
+    "stage": "Étape 2",
+    "block": "Bloc 2",
+    "shape": "56 × 56 × 82",
+    "map": {
+      "offset": 9218432,
+      "side": 56,
+      "channels": 82,
+      "stride": 88
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 2",
+    "block": "Bloc 2",
+    "shape": "56 × 56 × 82",
+    "map": {
+      "offset": 9218432,
+      "side": 56,
+      "channels": 82,
+      "stride": 88
+    }
+  },
+  {
+    "name": "Attention · moyenne",
+    "op": "pool",
+    "stage": "Étape 2",
+    "block": "Bloc 2",
+    "shape": "82 valeurs"
+  },
+  {
+    "name": "Attention · réduction",
+    "op": "dense",
+    "stage": "Étape 2",
+    "block": "Bloc 2",
+    "shape": "4 valeurs"
+  },
+  {
+    "name": "Attention · SiLU",
+    "op": "silu",
+    "stage": "Étape 2",
+    "block": "Bloc 2",
+    "shape": "4 valeurs"
+  },
+  {
+    "name": "Attention · expansion",
+    "op": "dense",
+    "stage": "Étape 2",
+    "block": "Bloc 2",
+    "shape": "82 valeurs"
+  },
+  {
+    "name": "Attention · sigmoïde",
+    "op": "sigmoid",
+    "stage": "Étape 2",
+    "block": "Bloc 2",
+    "shape": "82 valeurs"
+  },
+  {
+    "name": "Attention · pondération",
+    "op": "scale",
+    "stage": "Étape 2",
+    "block": "Bloc 2",
+    "shape": "56 × 56 × 82",
+    "map": {
+      "offset": 9218432,
+      "side": 56,
+      "channels": 82,
+      "stride": 88
+    }
+  },
+  {
+    "name": "Projection 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 2",
+    "block": "Bloc 2",
+    "shape": "56 × 56 × 16",
+    "map": {
+      "offset": 5203392,
+      "side": 56,
+      "channels": 16,
+      "stride": 16
+    }
+  },
+  {
+    "name": "Addition résiduelle",
+    "op": "residual",
+    "stage": "Étape 2",
+    "block": "Bloc 2",
+    "shape": "56 × 56 × 16",
+    "map": {
+      "offset": 5203392,
+      "side": 56,
+      "channels": 16,
+      "stride": 16
+    }
+  },
+  {
+    "name": "Expansion 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 3",
+    "block": "Bloc 1",
+    "shape": "56 × 56 × 86",
+    "map": {
+      "offset": 6809408,
+      "side": 56,
+      "channels": 86,
+      "stride": 88
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 3",
+    "block": "Bloc 1",
+    "shape": "56 × 56 × 86",
+    "map": {
+      "offset": 6809408,
+      "side": 56,
+      "channels": 86,
+      "stride": 88
+    }
+  },
+  {
+    "name": "Conv. par canal 5 × 5",
+    "op": "depthwise",
+    "stage": "Étape 3",
+    "block": "Bloc 1",
+    "shape": "28 × 28 × 86",
+    "map": {
+      "offset": 9218432,
+      "side": 28,
+      "channels": 86,
+      "stride": 88
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 3",
+    "block": "Bloc 1",
+    "shape": "28 × 28 × 86",
+    "map": {
+      "offset": 9218432,
+      "side": 28,
+      "channels": 86,
+      "stride": 88
+    }
+  },
+  {
+    "name": "Attention · moyenne",
+    "op": "pool",
+    "stage": "Étape 3",
+    "block": "Bloc 1",
+    "shape": "86 valeurs"
+  },
+  {
+    "name": "Attention · réduction",
+    "op": "dense",
+    "stage": "Étape 3",
+    "block": "Bloc 1",
+    "shape": "4 valeurs"
+  },
+  {
+    "name": "Attention · SiLU",
+    "op": "silu",
+    "stage": "Étape 3",
+    "block": "Bloc 1",
+    "shape": "4 valeurs"
+  },
+  {
+    "name": "Attention · expansion",
+    "op": "dense",
+    "stage": "Étape 3",
+    "block": "Bloc 1",
+    "shape": "86 valeurs"
+  },
+  {
+    "name": "Attention · sigmoïde",
+    "op": "sigmoid",
+    "stage": "Étape 3",
+    "block": "Bloc 1",
+    "shape": "86 valeurs"
+  },
+  {
+    "name": "Attention · pondération",
+    "op": "scale",
+    "stage": "Étape 3",
+    "block": "Bloc 1",
+    "shape": "28 × 28 × 86",
+    "map": {
+      "offset": 9218432,
+      "side": 28,
+      "channels": 86,
+      "stride": 88
+    }
+  },
+  {
+    "name": "Projection 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 3",
+    "block": "Bloc 1",
+    "shape": "28 × 28 × 24",
+    "map": {
+      "offset": 3597376,
+      "side": 28,
+      "channels": 24,
+      "stride": 24
+    }
+  },
+  {
+    "name": "Expansion 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 3",
+    "block": "Bloc 2",
+    "shape": "28 × 28 × 99",
+    "map": {
+      "offset": 6809408,
+      "side": 28,
+      "channels": 99,
+      "stride": 104
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 3",
+    "block": "Bloc 2",
+    "shape": "28 × 28 × 99",
+    "map": {
+      "offset": 6809408,
+      "side": 28,
+      "channels": 99,
+      "stride": 104
+    }
+  },
+  {
+    "name": "Conv. par canal 5 × 5",
+    "op": "depthwise",
+    "stage": "Étape 3",
+    "block": "Bloc 2",
+    "shape": "28 × 28 × 99",
+    "map": {
+      "offset": 9218432,
+      "side": 28,
+      "channels": 99,
+      "stride": 104
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 3",
+    "block": "Bloc 2",
+    "shape": "28 × 28 × 99",
+    "map": {
+      "offset": 9218432,
+      "side": 28,
+      "channels": 99,
+      "stride": 104
+    }
+  },
+  {
+    "name": "Attention · moyenne",
+    "op": "pool",
+    "stage": "Étape 3",
+    "block": "Bloc 2",
+    "shape": "99 valeurs"
+  },
+  {
+    "name": "Attention · réduction",
+    "op": "dense",
+    "stage": "Étape 3",
+    "block": "Bloc 2",
+    "shape": "5 valeurs"
+  },
+  {
+    "name": "Attention · SiLU",
+    "op": "silu",
+    "stage": "Étape 3",
+    "block": "Bloc 2",
+    "shape": "5 valeurs"
+  },
+  {
+    "name": "Attention · expansion",
+    "op": "dense",
+    "stage": "Étape 3",
+    "block": "Bloc 2",
+    "shape": "99 valeurs"
+  },
+  {
+    "name": "Attention · sigmoïde",
+    "op": "sigmoid",
+    "stage": "Étape 3",
+    "block": "Bloc 2",
+    "shape": "99 valeurs"
+  },
+  {
+    "name": "Attention · pondération",
+    "op": "scale",
+    "stage": "Étape 3",
+    "block": "Bloc 2",
+    "shape": "28 × 28 × 99",
+    "map": {
+      "offset": 9218432,
+      "side": 28,
+      "channels": 99,
+      "stride": 104
+    }
+  },
+  {
+    "name": "Projection 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 3",
+    "block": "Bloc 2",
+    "shape": "28 × 28 × 24",
+    "map": {
+      "offset": 5203392,
+      "side": 28,
+      "channels": 24,
+      "stride": 24
+    }
+  },
+  {
+    "name": "Addition résiduelle",
+    "op": "residual",
+    "stage": "Étape 3",
+    "block": "Bloc 2",
+    "shape": "28 × 28 × 24",
+    "map": {
+      "offset": 5203392,
+      "side": 28,
+      "channels": 24,
+      "stride": 24
+    }
+  },
+  {
+    "name": "Expansion 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 4",
+    "block": "Bloc 1",
+    "shape": "28 × 28 × 123",
+    "map": {
+      "offset": 6809408,
+      "side": 28,
+      "channels": 123,
+      "stride": 128
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 4",
+    "block": "Bloc 1",
+    "shape": "28 × 28 × 123",
+    "map": {
+      "offset": 6809408,
+      "side": 28,
+      "channels": 123,
+      "stride": 128
+    }
+  },
+  {
+    "name": "Conv. par canal 3 × 3",
+    "op": "depthwise",
+    "stage": "Étape 4",
+    "block": "Bloc 1",
+    "shape": "14 × 14 × 123",
+    "map": {
+      "offset": 9218432,
+      "side": 14,
+      "channels": 123,
+      "stride": 128
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 4",
+    "block": "Bloc 1",
+    "shape": "14 × 14 × 123",
+    "map": {
+      "offset": 9218432,
+      "side": 14,
+      "channels": 123,
+      "stride": 128
+    }
+  },
+  {
+    "name": "Attention · moyenne",
+    "op": "pool",
+    "stage": "Étape 4",
+    "block": "Bloc 1",
+    "shape": "123 valeurs"
+  },
+  {
+    "name": "Attention · réduction",
+    "op": "dense",
+    "stage": "Étape 4",
+    "block": "Bloc 1",
+    "shape": "4 valeurs"
+  },
+  {
+    "name": "Attention · SiLU",
+    "op": "silu",
+    "stage": "Étape 4",
+    "block": "Bloc 1",
+    "shape": "4 valeurs"
+  },
+  {
+    "name": "Attention · expansion",
+    "op": "dense",
+    "stage": "Étape 4",
+    "block": "Bloc 1",
+    "shape": "123 valeurs"
+  },
+  {
+    "name": "Attention · sigmoïde",
+    "op": "sigmoid",
+    "stage": "Étape 4",
+    "block": "Bloc 1",
+    "shape": "123 valeurs"
+  },
+  {
+    "name": "Attention · pondération",
+    "op": "scale",
+    "stage": "Étape 4",
+    "block": "Bloc 1",
+    "shape": "14 × 14 × 123",
+    "map": {
+      "offset": 9218432,
+      "side": 14,
+      "channels": 123,
+      "stride": 128
+    }
+  },
+  {
+    "name": "Projection 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 4",
+    "block": "Bloc 1",
+    "shape": "14 × 14 × 40",
+    "map": {
+      "offset": 3597376,
+      "side": 14,
+      "channels": 40,
+      "stride": 40
+    }
+  },
+  {
+    "name": "Expansion 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 4",
+    "block": "Bloc 2",
+    "shape": "14 × 14 × 71",
+    "map": {
+      "offset": 6809408,
+      "side": 14,
+      "channels": 71,
+      "stride": 72
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 4",
+    "block": "Bloc 2",
+    "shape": "14 × 14 × 71",
+    "map": {
+      "offset": 6809408,
+      "side": 14,
+      "channels": 71,
+      "stride": 72
+    }
+  },
+  {
+    "name": "Conv. par canal 3 × 3",
+    "op": "depthwise",
+    "stage": "Étape 4",
+    "block": "Bloc 2",
+    "shape": "14 × 14 × 71",
+    "map": {
+      "offset": 9218432,
+      "side": 14,
+      "channels": 71,
+      "stride": 72
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 4",
+    "block": "Bloc 2",
+    "shape": "14 × 14 × 71",
+    "map": {
+      "offset": 9218432,
+      "side": 14,
+      "channels": 71,
+      "stride": 72
+    }
+  },
+  {
+    "name": "Attention · moyenne",
+    "op": "pool",
+    "stage": "Étape 4",
+    "block": "Bloc 2",
+    "shape": "71 valeurs"
+  },
+  {
+    "name": "Attention · réduction",
+    "op": "dense",
+    "stage": "Étape 4",
+    "block": "Bloc 2",
+    "shape": "9 valeurs"
+  },
+  {
+    "name": "Attention · SiLU",
+    "op": "silu",
+    "stage": "Étape 4",
+    "block": "Bloc 2",
+    "shape": "9 valeurs"
+  },
+  {
+    "name": "Attention · expansion",
+    "op": "dense",
+    "stage": "Étape 4",
+    "block": "Bloc 2",
+    "shape": "71 valeurs"
+  },
+  {
+    "name": "Attention · sigmoïde",
+    "op": "sigmoid",
+    "stage": "Étape 4",
+    "block": "Bloc 2",
+    "shape": "71 valeurs"
+  },
+  {
+    "name": "Attention · pondération",
+    "op": "scale",
+    "stage": "Étape 4",
+    "block": "Bloc 2",
+    "shape": "14 × 14 × 71",
+    "map": {
+      "offset": 9218432,
+      "side": 14,
+      "channels": 71,
+      "stride": 72
+    }
+  },
+  {
+    "name": "Projection 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 4",
+    "block": "Bloc 2",
+    "shape": "14 × 14 × 40",
+    "map": {
+      "offset": 5203392,
+      "side": 14,
+      "channels": 40,
+      "stride": 40
+    }
+  },
+  {
+    "name": "Addition résiduelle",
+    "op": "residual",
+    "stage": "Étape 4",
+    "block": "Bloc 2",
+    "shape": "14 × 14 × 40",
+    "map": {
+      "offset": 5203392,
+      "side": 14,
+      "channels": 40,
+      "stride": 40
+    }
+  },
+  {
+    "name": "Expansion 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 4",
+    "block": "Bloc 3",
+    "shape": "14 × 14 × 67",
+    "map": {
+      "offset": 6809408,
+      "side": 14,
+      "channels": 67,
+      "stride": 72
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 4",
+    "block": "Bloc 3",
+    "shape": "14 × 14 × 67",
+    "map": {
+      "offset": 6809408,
+      "side": 14,
+      "channels": 67,
+      "stride": 72
+    }
+  },
+  {
+    "name": "Conv. par canal 3 × 3",
+    "op": "depthwise",
+    "stage": "Étape 4",
+    "block": "Bloc 3",
+    "shape": "14 × 14 × 67",
+    "map": {
+      "offset": 9218432,
+      "side": 14,
+      "channels": 67,
+      "stride": 72
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 4",
+    "block": "Bloc 3",
+    "shape": "14 × 14 × 67",
+    "map": {
+      "offset": 9218432,
+      "side": 14,
+      "channels": 67,
+      "stride": 72
+    }
+  },
+  {
+    "name": "Attention · moyenne",
+    "op": "pool",
+    "stage": "Étape 4",
+    "block": "Bloc 3",
+    "shape": "67 valeurs"
+  },
+  {
+    "name": "Attention · réduction",
+    "op": "dense",
+    "stage": "Étape 4",
+    "block": "Bloc 3",
+    "shape": "9 valeurs"
+  },
+  {
+    "name": "Attention · SiLU",
+    "op": "silu",
+    "stage": "Étape 4",
+    "block": "Bloc 3",
+    "shape": "9 valeurs"
+  },
+  {
+    "name": "Attention · expansion",
+    "op": "dense",
+    "stage": "Étape 4",
+    "block": "Bloc 3",
+    "shape": "67 valeurs"
+  },
+  {
+    "name": "Attention · sigmoïde",
+    "op": "sigmoid",
+    "stage": "Étape 4",
+    "block": "Bloc 3",
+    "shape": "67 valeurs"
+  },
+  {
+    "name": "Attention · pondération",
+    "op": "scale",
+    "stage": "Étape 4",
+    "block": "Bloc 3",
+    "shape": "14 × 14 × 67",
+    "map": {
+      "offset": 9218432,
+      "side": 14,
+      "channels": 67,
+      "stride": 72
+    }
+  },
+  {
+    "name": "Projection 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 4",
+    "block": "Bloc 3",
+    "shape": "14 × 14 × 40",
+    "map": {
+      "offset": 3597376,
+      "side": 14,
+      "channels": 40,
+      "stride": 40
+    }
+  },
+  {
+    "name": "Addition résiduelle",
+    "op": "residual",
+    "stage": "Étape 4",
+    "block": "Bloc 3",
+    "shape": "14 × 14 × 40",
+    "map": {
+      "offset": 3597376,
+      "side": 14,
+      "channels": 40,
+      "stride": 40
+    }
+  },
+  {
+    "name": "Expansion 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 5",
+    "block": "Bloc 1",
+    "shape": "14 × 14 × 208",
+    "map": {
+      "offset": 6809408,
+      "side": 14,
+      "channels": 208,
+      "stride": 208
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 5",
+    "block": "Bloc 1",
+    "shape": "14 × 14 × 208",
+    "map": {
+      "offset": 6809408,
+      "side": 14,
+      "channels": 208,
+      "stride": 208
+    }
+  },
+  {
+    "name": "Conv. par canal 5 × 5",
+    "op": "depthwise",
+    "stage": "Étape 5",
+    "block": "Bloc 1",
+    "shape": "14 × 14 × 208",
+    "map": {
+      "offset": 9218432,
+      "side": 14,
+      "channels": 208,
+      "stride": 208
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 5",
+    "block": "Bloc 1",
+    "shape": "14 × 14 × 208",
+    "map": {
+      "offset": 9218432,
+      "side": 14,
+      "channels": 208,
+      "stride": 208
+    }
+  },
+  {
+    "name": "Attention · moyenne",
+    "op": "pool",
+    "stage": "Étape 5",
+    "block": "Bloc 1",
+    "shape": "208 valeurs"
+  },
+  {
+    "name": "Attention · réduction",
+    "op": "dense",
+    "stage": "Étape 5",
+    "block": "Bloc 1",
+    "shape": "10 valeurs"
+  },
+  {
+    "name": "Attention · SiLU",
+    "op": "silu",
+    "stage": "Étape 5",
+    "block": "Bloc 1",
+    "shape": "10 valeurs"
+  },
+  {
+    "name": "Attention · expansion",
+    "op": "dense",
+    "stage": "Étape 5",
+    "block": "Bloc 1",
+    "shape": "208 valeurs"
+  },
+  {
+    "name": "Attention · sigmoïde",
+    "op": "sigmoid",
+    "stage": "Étape 5",
+    "block": "Bloc 1",
+    "shape": "208 valeurs"
+  },
+  {
+    "name": "Attention · pondération",
+    "op": "scale",
+    "stage": "Étape 5",
+    "block": "Bloc 1",
+    "shape": "14 × 14 × 208",
+    "map": {
+      "offset": 9218432,
+      "side": 14,
+      "channels": 208,
+      "stride": 208
+    }
+  },
+  {
+    "name": "Projection 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 5",
+    "block": "Bloc 1",
+    "shape": "14 × 14 × 64",
+    "map": {
+      "offset": 5203392,
+      "side": 14,
+      "channels": 64,
+      "stride": 64
+    }
+  },
+  {
+    "name": "Expansion 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 5",
+    "block": "Bloc 2",
+    "shape": "14 × 14 × 126",
+    "map": {
+      "offset": 6809408,
+      "side": 14,
+      "channels": 126,
+      "stride": 128
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 5",
+    "block": "Bloc 2",
+    "shape": "14 × 14 × 126",
+    "map": {
+      "offset": 6809408,
+      "side": 14,
+      "channels": 126,
+      "stride": 128
+    }
+  },
+  {
+    "name": "Conv. par canal 5 × 5",
+    "op": "depthwise",
+    "stage": "Étape 5",
+    "block": "Bloc 2",
+    "shape": "14 × 14 × 126",
+    "map": {
+      "offset": 9218432,
+      "side": 14,
+      "channels": 126,
+      "stride": 128
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 5",
+    "block": "Bloc 2",
+    "shape": "14 × 14 × 126",
+    "map": {
+      "offset": 9218432,
+      "side": 14,
+      "channels": 126,
+      "stride": 128
+    }
+  },
+  {
+    "name": "Attention · moyenne",
+    "op": "pool",
+    "stage": "Étape 5",
+    "block": "Bloc 2",
+    "shape": "126 valeurs"
+  },
+  {
+    "name": "Attention · réduction",
+    "op": "dense",
+    "stage": "Étape 5",
+    "block": "Bloc 2",
+    "shape": "13 valeurs"
+  },
+  {
+    "name": "Attention · SiLU",
+    "op": "silu",
+    "stage": "Étape 5",
+    "block": "Bloc 2",
+    "shape": "13 valeurs"
+  },
+  {
+    "name": "Attention · expansion",
+    "op": "dense",
+    "stage": "Étape 5",
+    "block": "Bloc 2",
+    "shape": "126 valeurs"
+  },
+  {
+    "name": "Attention · sigmoïde",
+    "op": "sigmoid",
+    "stage": "Étape 5",
+    "block": "Bloc 2",
+    "shape": "126 valeurs"
+  },
+  {
+    "name": "Attention · pondération",
+    "op": "scale",
+    "stage": "Étape 5",
+    "block": "Bloc 2",
+    "shape": "14 × 14 × 126",
+    "map": {
+      "offset": 9218432,
+      "side": 14,
+      "channels": 126,
+      "stride": 128
+    }
+  },
+  {
+    "name": "Projection 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 5",
+    "block": "Bloc 2",
+    "shape": "14 × 14 × 64",
+    "map": {
+      "offset": 3597376,
+      "side": 14,
+      "channels": 64,
+      "stride": 64
+    }
+  },
+  {
+    "name": "Addition résiduelle",
+    "op": "residual",
+    "stage": "Étape 5",
+    "block": "Bloc 2",
+    "shape": "14 × 14 × 64",
+    "map": {
+      "offset": 3597376,
+      "side": 14,
+      "channels": 64,
+      "stride": 64
+    }
+  },
+  {
+    "name": "Expansion 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 5",
+    "block": "Bloc 3",
+    "shape": "14 × 14 × 135",
+    "map": {
+      "offset": 6809408,
+      "side": 14,
+      "channels": 135,
+      "stride": 136
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 5",
+    "block": "Bloc 3",
+    "shape": "14 × 14 × 135",
+    "map": {
+      "offset": 6809408,
+      "side": 14,
+      "channels": 135,
+      "stride": 136
+    }
+  },
+  {
+    "name": "Conv. par canal 5 × 5",
+    "op": "depthwise",
+    "stage": "Étape 5",
+    "block": "Bloc 3",
+    "shape": "14 × 14 × 135",
+    "map": {
+      "offset": 9218432,
+      "side": 14,
+      "channels": 135,
+      "stride": 136
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 5",
+    "block": "Bloc 3",
+    "shape": "14 × 14 × 135",
+    "map": {
+      "offset": 9218432,
+      "side": 14,
+      "channels": 135,
+      "stride": 136
+    }
+  },
+  {
+    "name": "Attention · moyenne",
+    "op": "pool",
+    "stage": "Étape 5",
+    "block": "Bloc 3",
+    "shape": "135 valeurs"
+  },
+  {
+    "name": "Attention · réduction",
+    "op": "dense",
+    "stage": "Étape 5",
+    "block": "Bloc 3",
+    "shape": "13 valeurs"
+  },
+  {
+    "name": "Attention · SiLU",
+    "op": "silu",
+    "stage": "Étape 5",
+    "block": "Bloc 3",
+    "shape": "13 valeurs"
+  },
+  {
+    "name": "Attention · expansion",
+    "op": "dense",
+    "stage": "Étape 5",
+    "block": "Bloc 3",
+    "shape": "135 valeurs"
+  },
+  {
+    "name": "Attention · sigmoïde",
+    "op": "sigmoid",
+    "stage": "Étape 5",
+    "block": "Bloc 3",
+    "shape": "135 valeurs"
+  },
+  {
+    "name": "Attention · pondération",
+    "op": "scale",
+    "stage": "Étape 5",
+    "block": "Bloc 3",
+    "shape": "14 × 14 × 135",
+    "map": {
+      "offset": 9218432,
+      "side": 14,
+      "channels": 135,
+      "stride": 136
+    }
+  },
+  {
+    "name": "Projection 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 5",
+    "block": "Bloc 3",
+    "shape": "14 × 14 × 64",
+    "map": {
+      "offset": 5203392,
+      "side": 14,
+      "channels": 64,
+      "stride": 64
+    }
+  },
+  {
+    "name": "Addition résiduelle",
+    "op": "residual",
+    "stage": "Étape 5",
+    "block": "Bloc 3",
+    "shape": "14 × 14 × 64",
+    "map": {
+      "offset": 5203392,
+      "side": 14,
+      "channels": 64,
+      "stride": 64
+    }
+  },
+  {
+    "name": "Expansion 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 6",
+    "block": "Bloc 1",
+    "shape": "14 × 14 × 370",
+    "map": {
+      "offset": 6809408,
+      "side": 14,
+      "channels": 370,
+      "stride": 376
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 6",
+    "block": "Bloc 1",
+    "shape": "14 × 14 × 370",
+    "map": {
+      "offset": 6809408,
+      "side": 14,
+      "channels": 370,
+      "stride": 376
+    }
+  },
+  {
+    "name": "Conv. par canal 5 × 5",
+    "op": "depthwise",
+    "stage": "Étape 6",
+    "block": "Bloc 1",
+    "shape": "7 × 7 × 370",
+    "map": {
+      "offset": 9218432,
+      "side": 7,
+      "channels": 370,
+      "stride": 376
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 6",
+    "block": "Bloc 1",
+    "shape": "7 × 7 × 370",
+    "map": {
+      "offset": 9218432,
+      "side": 7,
+      "channels": 370,
+      "stride": 376
+    }
+  },
+  {
+    "name": "Attention · moyenne",
+    "op": "pool",
+    "stage": "Étape 6",
+    "block": "Bloc 1",
+    "shape": "370 valeurs"
+  },
+  {
+    "name": "Attention · réduction",
+    "op": "dense",
+    "stage": "Étape 6",
+    "block": "Bloc 1",
+    "shape": "1 valeur"
+  },
+  {
+    "name": "Attention · SiLU",
+    "op": "silu",
+    "stage": "Étape 6",
+    "block": "Bloc 1",
+    "shape": "1 valeur"
+  },
+  {
+    "name": "Attention · expansion",
+    "op": "dense",
+    "stage": "Étape 6",
+    "block": "Bloc 1",
+    "shape": "370 valeurs"
+  },
+  {
+    "name": "Attention · sigmoïde",
+    "op": "sigmoid",
+    "stage": "Étape 6",
+    "block": "Bloc 1",
+    "shape": "370 valeurs"
+  },
+  {
+    "name": "Attention · pondération",
+    "op": "scale",
+    "stage": "Étape 6",
+    "block": "Bloc 1",
+    "shape": "7 × 7 × 370",
+    "map": {
+      "offset": 9218432,
+      "side": 7,
+      "channels": 370,
+      "stride": 376
+    }
+  },
+  {
+    "name": "Projection 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 6",
+    "block": "Bloc 1",
+    "shape": "7 × 7 × 104",
+    "map": {
+      "offset": 3597376,
+      "side": 7,
+      "channels": 104,
+      "stride": 104
+    }
+  },
+  {
+    "name": "Expansion 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 6",
+    "block": "Bloc 2",
+    "shape": "7 × 7 × 190",
+    "map": {
+      "offset": 6809408,
+      "side": 7,
+      "channels": 190,
+      "stride": 192
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 6",
+    "block": "Bloc 2",
+    "shape": "7 × 7 × 190",
+    "map": {
+      "offset": 6809408,
+      "side": 7,
+      "channels": 190,
+      "stride": 192
+    }
+  },
+  {
+    "name": "Conv. par canal 5 × 5",
+    "op": "depthwise",
+    "stage": "Étape 6",
+    "block": "Bloc 2",
+    "shape": "7 × 7 × 190",
+    "map": {
+      "offset": 9218432,
+      "side": 7,
+      "channels": 190,
+      "stride": 192
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 6",
+    "block": "Bloc 2",
+    "shape": "7 × 7 × 190",
+    "map": {
+      "offset": 9218432,
+      "side": 7,
+      "channels": 190,
+      "stride": 192
+    }
+  },
+  {
+    "name": "Attention · moyenne",
+    "op": "pool",
+    "stage": "Étape 6",
+    "block": "Bloc 2",
+    "shape": "190 valeurs"
+  },
+  {
+    "name": "Attention · réduction",
+    "op": "dense",
+    "stage": "Étape 6",
+    "block": "Bloc 2",
+    "shape": "16 valeurs"
+  },
+  {
+    "name": "Attention · SiLU",
+    "op": "silu",
+    "stage": "Étape 6",
+    "block": "Bloc 2",
+    "shape": "16 valeurs"
+  },
+  {
+    "name": "Attention · expansion",
+    "op": "dense",
+    "stage": "Étape 6",
+    "block": "Bloc 2",
+    "shape": "190 valeurs"
+  },
+  {
+    "name": "Attention · sigmoïde",
+    "op": "sigmoid",
+    "stage": "Étape 6",
+    "block": "Bloc 2",
+    "shape": "190 valeurs"
+  },
+  {
+    "name": "Attention · pondération",
+    "op": "scale",
+    "stage": "Étape 6",
+    "block": "Bloc 2",
+    "shape": "7 × 7 × 190",
+    "map": {
+      "offset": 9218432,
+      "side": 7,
+      "channels": 190,
+      "stride": 192
+    }
+  },
+  {
+    "name": "Projection 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 6",
+    "block": "Bloc 2",
+    "shape": "7 × 7 × 104",
+    "map": {
+      "offset": 5203392,
+      "side": 7,
+      "channels": 104,
+      "stride": 104
+    }
+  },
+  {
+    "name": "Addition résiduelle",
+    "op": "residual",
+    "stage": "Étape 6",
+    "block": "Bloc 2",
+    "shape": "7 × 7 × 104",
+    "map": {
+      "offset": 5203392,
+      "side": 7,
+      "channels": 104,
+      "stride": 104
+    }
+  },
+  {
+    "name": "Expansion 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 6",
+    "block": "Bloc 3",
+    "shape": "7 × 7 × 219",
+    "map": {
+      "offset": 6809408,
+      "side": 7,
+      "channels": 219,
+      "stride": 224
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 6",
+    "block": "Bloc 3",
+    "shape": "7 × 7 × 219",
+    "map": {
+      "offset": 6809408,
+      "side": 7,
+      "channels": 219,
+      "stride": 224
+    }
+  },
+  {
+    "name": "Conv. par canal 5 × 5",
+    "op": "depthwise",
+    "stage": "Étape 6",
+    "block": "Bloc 3",
+    "shape": "7 × 7 × 219",
+    "map": {
+      "offset": 9218432,
+      "side": 7,
+      "channels": 219,
+      "stride": 224
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 6",
+    "block": "Bloc 3",
+    "shape": "7 × 7 × 219",
+    "map": {
+      "offset": 9218432,
+      "side": 7,
+      "channels": 219,
+      "stride": 224
+    }
+  },
+  {
+    "name": "Attention · moyenne",
+    "op": "pool",
+    "stage": "Étape 6",
+    "block": "Bloc 3",
+    "shape": "219 valeurs"
+  },
+  {
+    "name": "Attention · réduction",
+    "op": "dense",
+    "stage": "Étape 6",
+    "block": "Bloc 3",
+    "shape": "26 valeurs"
+  },
+  {
+    "name": "Attention · SiLU",
+    "op": "silu",
+    "stage": "Étape 6",
+    "block": "Bloc 3",
+    "shape": "26 valeurs"
+  },
+  {
+    "name": "Attention · expansion",
+    "op": "dense",
+    "stage": "Étape 6",
+    "block": "Bloc 3",
+    "shape": "219 valeurs"
+  },
+  {
+    "name": "Attention · sigmoïde",
+    "op": "sigmoid",
+    "stage": "Étape 6",
+    "block": "Bloc 3",
+    "shape": "219 valeurs"
+  },
+  {
+    "name": "Attention · pondération",
+    "op": "scale",
+    "stage": "Étape 6",
+    "block": "Bloc 3",
+    "shape": "7 × 7 × 219",
+    "map": {
+      "offset": 9218432,
+      "side": 7,
+      "channels": 219,
+      "stride": 224
+    }
+  },
+  {
+    "name": "Projection 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 6",
+    "block": "Bloc 3",
+    "shape": "7 × 7 × 104",
+    "map": {
+      "offset": 3597376,
+      "side": 7,
+      "channels": 104,
+      "stride": 104
+    }
+  },
+  {
+    "name": "Addition résiduelle",
+    "op": "residual",
+    "stage": "Étape 6",
+    "block": "Bloc 3",
+    "shape": "7 × 7 × 104",
+    "map": {
+      "offset": 3597376,
+      "side": 7,
+      "channels": 104,
+      "stride": 104
+    }
+  },
+  {
+    "name": "Expansion 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 7",
+    "block": "Bloc 1",
+    "shape": "7 × 7 × 501",
+    "map": {
+      "offset": 6809408,
+      "side": 7,
+      "channels": 501,
+      "stride": 504
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 7",
+    "block": "Bloc 1",
+    "shape": "7 × 7 × 501",
+    "map": {
+      "offset": 6809408,
+      "side": 7,
+      "channels": 501,
+      "stride": 504
+    }
+  },
+  {
+    "name": "Conv. par canal 3 × 3",
+    "op": "depthwise",
+    "stage": "Étape 7",
+    "block": "Bloc 1",
+    "shape": "7 × 7 × 501",
+    "map": {
+      "offset": 9218432,
+      "side": 7,
+      "channels": 501,
+      "stride": 504
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Étape 7",
+    "block": "Bloc 1",
+    "shape": "7 × 7 × 501",
+    "map": {
+      "offset": 9218432,
+      "side": 7,
+      "channels": 501,
+      "stride": 504
+    }
+  },
+  {
+    "name": "Attention · moyenne",
+    "op": "pool",
+    "stage": "Étape 7",
+    "block": "Bloc 1",
+    "shape": "501 valeurs"
+  },
+  {
+    "name": "Attention · réduction",
+    "op": "dense",
+    "stage": "Étape 7",
+    "block": "Bloc 1",
+    "shape": "26 valeurs"
+  },
+  {
+    "name": "Attention · SiLU",
+    "op": "silu",
+    "stage": "Étape 7",
+    "block": "Bloc 1",
+    "shape": "26 valeurs"
+  },
+  {
+    "name": "Attention · expansion",
+    "op": "dense",
+    "stage": "Étape 7",
+    "block": "Bloc 1",
+    "shape": "501 valeurs"
+  },
+  {
+    "name": "Attention · sigmoïde",
+    "op": "sigmoid",
+    "stage": "Étape 7",
+    "block": "Bloc 1",
+    "shape": "501 valeurs"
+  },
+  {
+    "name": "Attention · pondération",
+    "op": "scale",
+    "stage": "Étape 7",
+    "block": "Bloc 1",
+    "shape": "7 × 7 × 501",
+    "map": {
+      "offset": 9218432,
+      "side": 7,
+      "channels": 501,
+      "stride": 504
+    }
+  },
+  {
+    "name": "Projection 1 × 1",
+    "op": "pointwise",
+    "stage": "Étape 7",
+    "block": "Bloc 1",
+    "shape": "7 × 7 × 176",
+    "map": {
+      "offset": 5203392,
+      "side": 7,
+      "channels": 176,
+      "stride": 176
+    }
+  },
+  {
+    "name": "Convolution 1 × 1",
+    "op": "pointwise",
+    "stage": "Classification",
+    "block": "",
+    "shape": "7 × 7 × 288",
+    "map": {
+      "offset": 6809408,
+      "side": 7,
+      "channels": 288,
+      "stride": 288
+    }
+  },
+  {
+    "name": "SiLU",
+    "op": "silu",
+    "stage": "Classification",
+    "block": "",
+    "shape": "7 × 7 × 288",
+    "map": {
+      "offset": 6809408,
+      "side": 7,
+      "channels": 288,
+      "stride": 288
+    }
+  },
+  {
+    "name": "Moyenne globale",
+    "op": "pool",
+    "stage": "Classification",
+    "block": "",
+    "shape": "288 valeurs"
+  },
+  {
+    "name": "Scores des classes",
+    "op": "dense",
+    "stage": "Classification",
+    "block": "",
+    "shape": "101 valeurs"
+  }
+]

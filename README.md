@@ -46,6 +46,14 @@ Le chrono inclut le calcul et le retour des scores, y compris les transferts Web
 
 Le [contrôle de concordance](web/measure.mjs) exige la même première classe et la même décision de refus. Chaque score et la marge du filtre doivent rester à moins de 0,003 de la référence. Les comparaisons portent sur la photo de la course.
 
+## Explorer les couches
+
+Sélectionnez une photo, puis « Mesurer les couches ». Le bouton fonctionne aussi sans lancer la course. Les neuf étapes correspondent à l’entrée, aux sept étages de TinyNet-C et à la classification. Sélectionnez une vignette pour obtenir les opérations exécutées dans chaque bloc, les dimensions de sortie et les durées sur votre appareil.
+
+Le [module de profilage](engines/direct/README.md) est une version séparée du moteur CPU WASM direct. Après dix passages de chauffe, le navigateur mesure 40 exécutions. Les durées sont des moyennes par opération. Les temps d’étape additionnent ces moyennes, en incluant le coût des appels et de la lecture de l’horloge. Les opérations très courtes sont regroupées à l’affichage sous 0,01 ms. Le filtre de refus et la préparation de la photo sont exclus. Cette mesure indépendante ne participe pas au podium.
+
+Les 178 opérations sont les appels de calcul générés par le compilateur. Les 101 sorties spatiales sont lues lors d’un passage distinct, avant que le tampon soit réutilisé. Chaque carte indique la moyenne des valeurs absolues des canaux par position, avec une échelle locale allant du minimum au maximum. Ces activations ne permettent pas de conclure qu’une zone détermine la décision.
+
 ## Recompiler et tester
 
 La recompilation a été vérifiée sous Linux avec Python 3.12, Node.js 22, Clang 18.1.3 et LLD 23.1.1. Le compilateur C cherche `wasm-ld` dans le PATH, puis dans la chaîne Rust. Une autre version de l’outil peut produire un binaire C différent.
@@ -56,7 +64,7 @@ python3 -m venv .venv
 python -m pip install -r requirements.txt
 python build.py --recompile
 python -m unittest discover -s tests
-node --test tests/measure.test.mjs
+npm test
 ```
 
 Le script compare chaque module régénéré dans `build/` à celui distribué, octet par octet. Les [empreintes SHA-256](SHA256SUMS) couvrent le modèle et les trois modules. Pour modifier un moteur, suivez le guide de son dossier. Les tests de navigateur utilisent Chrome installé sur la machine.
@@ -64,6 +72,7 @@ Le script compare chaque module régénéré dans `build/` à celui distribué, 
 ```sh
 npm ci
 npm run test:browser
+node tests/profile.cjs
 # Sur un poste compatible WebGPU, y compris une perte de périphérique simulée
 npm run test:gpu
 ```

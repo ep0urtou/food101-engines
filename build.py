@@ -21,7 +21,9 @@ def verify():
         digest, name = line.split(maxsplit=1)
         if sha(ROOT / name) != digest:
             raise ValueError(f"Unexpected release file: {name}")
-    weights = {(ROOT / f"engines/{m}/{m}.wasm").read_bytes()[-PACKED:] for m in MODULES}
+    modules = [ROOT / f"engines/{m}/{m}.wasm" for m in MODULES]
+    modules.append(ROOT / "engines/direct/profile.wasm")
+    weights = {path.read_bytes()[-PACKED:] for path in modules}
     if len(weights) != 1 or len(weights.pop()) != PACKED:
         raise ValueError("The engines must share the same packed parameters")
     gpu = (ROOT / "engines/webgpu/gpu.mjs").read_text()
@@ -34,14 +36,21 @@ def recompile():
         "c": ["engines.c.compile_model"],
         "direct": ["engines.direct.compile_direct"],
         "adaptive": ["engines.direct.compile_direct", "--adaptive", "--fast-math"],
+        "profile": ["engines.direct.compile_direct", "--profile"],
     }
     for name, args in compilers.items():
         out = ROOT / "build" / name
         subprocess.run(
             [sys.executable, "-m", *args, "--out", out], cwd=ROOT, check=True
         )
-        if sha(out / "tiny.wasm") != sha(ROOT / f"engines/{name}/{name}.wasm"):
-            raise ValueError(f"{name} binary differs. Check toolchain versions.")
+        files = (
+            {file: f"engines/direct/{file}" for file in ("profile.wasm", "layers.json")}
+            if name == "profile"
+            else {"tiny.wasm": f"engines/{name}/{name}.wasm"}
+        )
+        for file, reference in files.items():
+            if sha(out / file) != sha(ROOT / reference):
+                raise ValueError(f"{reference} differs. Check toolchain versions.")
 
 
 def assemble():

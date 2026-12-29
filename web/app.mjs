@@ -1,3 +1,4 @@
+import { setupProfile } from "./profile.mjs";
 import { showStandings } from "./results.mjs";
 import { duel, formatTime as fmt, rounds } from "./measure.mjs";
 import { photoControls, pixels } from "./input.mjs";
@@ -13,6 +14,7 @@ let worker,
   deadline,
   session = 0,
   summary = "";
+const profile = setupProfile();
 function lane(id, title, tech, value = "", progress = 0, win = false) {
   const root = $(id);
   root.querySelector("h2").textContent = title;
@@ -22,6 +24,7 @@ function lane(id, title, tech, value = "", progress = 0, win = false) {
   root.classList.toggle("winner", win);
 }
 function state(mode, label) {
+  profile.setBusy(mode === "busy");
   document.body.className = mode;
   $("action").textContent = label;
   for (const id of ["photo", "import", "reset"])
@@ -39,6 +42,7 @@ function release() {
 }
 function reset() {
   release();
+  profile.reset();
   lane("cpu", "CPU", "WebAssembly");
   lane("gpu", "GPU", "WebGPU");
   for (const id of ["error", "dish", "results"]) $(id).hidden = true;
